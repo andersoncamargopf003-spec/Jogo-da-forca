@@ -1,1 +1,38 @@
+import random
+
+# 1. Lista de palavras e escolha da palavra secreta
+palavras = ["PYTHON", "BANANA", "COMPUTADOR", "JOGO", "CELULAR"]
+palavra_secreta = random.choice(palavras)
+
+# 2. Cria a lista com os traços para esconder a palavra
+letras_descobertas = ["_"] * len(palavra_secreta)
+tentativas = 6  # Quantidade de chances
+
+print("*** BEM-VINDO AO JOGO DA FORCA SIMPLES! ***")
+
+# 3. Loop principal do jogo
+while tentativas > 0 and "_" in letras_descobertas:
+    # Mostra o status atual da palavra (ex: P _ _ H _ N)
+    print("\nPalavra:", " ".join(letras_descobertas))
+    print(f"Tentativas restantes: {tentativas}")
+    
+    # Pede a letra ao jogador e a transforma em maiúscula
+    chute = input("Digite uma letra: ").upper().strip()
+    
+    # Verifica se a letra está na palavra secreta
+    if chute in palavra_secreta:
+        print(f"Boa! A letra '{chute}' está na palavra.")
+        # Substitui o traço pela letra correta na posição certa
+        for indice, letra in enumerate(palavra_secreta):
+            if letra == chute:
+                letras_descobertas[indice] = chute
+    else:
+        print(f"Que pena! A letra '{chute}' não está na palavra.")
+        tentativas -= 1  # Remove uma chance
+
+# 4. Verifica se o jogador ganhou ou perdeu
+if "_" not in letras_descobertas:
+    print(f"\nPARABÉNS! Você venceu! A palavra era: {palavra_secreta}")
+else:
+    print(f"\nFIM DE JOGO! Você perdeu. A palavra era: {palavra_secreta}")
 
