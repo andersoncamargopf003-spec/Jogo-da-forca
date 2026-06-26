@@ -97,3 +97,10 @@ while tentativas > 0 and "_" in letras_descobertas:
 
 # Mostra o estado final do boneco após o término do loop
 print(ESTAGIOS_FORCA[tentativas])
+
+if "_" not in letras_descobertas:
+    print("Parabéns! Você venceu!")
+    print("A palavra era:", palavra_secreta)
+else:
+    print("Você perdeu!")
+    print("A palavra era:", palavra_secreta)
